@@ -1,0 +1,8 @@
+Lean (version 4.37.1, arm64-apple-darwin24.6.0, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+'AffineGHZ.affine_ghz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AffineGHZ.rank_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AffineGHZ.max_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AffineGHZ.paired_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AffineGHZ.mixture_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AffineGHZ.omega_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AffineGHZ.perfect_iff' depends on axioms: [propext, Classical.choice, Quot.sound]

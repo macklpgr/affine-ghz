@@ -38,7 +38,7 @@
 \begingroup\setlength{\parindent}{0pt}
 {\fontsize{23}{27}\selectfont\bfseries Classical GHZ on affine question sources\par}
 \vspace{9pt}
-{\color{slate}Mack Grenfell\hfill 31 December 2026\par}
+{\color{slate}Mack Grenfell\hfill v1.0.1 \enspace 1 January 2027\par}
 \vspace{13pt}
 \small\textbf{Abstract.}
 Suppose the questions in a repeated GHZ game satisfy a system of binary
@@ -47,8 +47,9 @@ round for uniform questions subject to the equations. Count the independent dire
 separately while preserving the equations. The optimum equals the ordinary
 value for that many rounds. Each equation can reduce
 this dimension by at most two, and this bound is sharp. We also show that above
-$3n/2$ bits of entropy, adding two independent samples from any law on
-winning pairs increases entropy by a fixed fraction of the excess.
+$3n/2$ bits of entropy, adding two independent samples from a law
+supported on pairs won by one fixed strategy increases entropy by a
+fixed fraction of the excess.
 This gives a bound on additive quadruples with the same threshold.\par
 \endgroup
 
@@ -88,7 +89,9 @@ Both sources have eight equally likely pairs.
 Holmgren and Raz \cite[Proposition 5.2]{hr} embed a single round in
 many coordinates after conditioning on a translate of a power subspace.
 The four pairs obtained by adding one nonzero common direction to either input
-form the bow tie of Girish et al.\ \cite[Definition 10]{gir}.
+form the bow tie of Girish et al.\ \cite[Definition 10 and Claim 5.2]{gir},
+which obstructs perfect play in every coordinate where the direction
+is nonzero.
 Here the whole space of such directions determines the simultaneous
 value, even for equations coupling the two inputs.
 
@@ -160,6 +163,19 @@ a passing test into a win in these $s$ rounds, after absorbing the
 fixed contribution of the frozen target into one reply. Averaging
 proves the upper bound.
 \end{proof}
+
+The obstruction to perfect play is visible on each bow tie. For
+$v\in K$, sum $Te$ over the four pairs obtained by independently
+adding $v$ to $x$ and $y$. Each local reply cancels, leaving
+$T(v\odot v)=Tv$.
+
+Uniform local questions alone do not suffice. For $n=2$ mix the
+uniform law on $x_2=y_1$ with the uniform law on $V^2$ in proportions
+$3:1$. All three questions are uniform, since on the first component
+they are $(a,c),(c,b),(a+c,c+b)$ for independent fair bits $a,b,c$.
+The source has full support, yet the strategy on page one wins with
+probability at least $3/4+1/64>\omega_2$, since it also wins at zero
+and $\omega_2\le\omega_1=3/4$.
 
 \newpage
 \section{The dimension bound and its equality case}
@@ -244,9 +260,8 @@ in the sense of \cite[Section 1]{nw}, taking the minimal sets that cannot
 be won together as edges. Indeed each strategy specifies an independent
 set and each independent set admits a fixed winning strategy. Extending
 to maximal sets or selecting representative strategies can only decrease
-mutual information by data processing. The
-dependence on $X$ is a measure of the information needed to select a
-strategy. It is not allowed in the original game.
+mutual information by data processing. Only in this information
+quantity may the choice of strategy depend on $X$.
 
 \begin{theorem}\label{growth}
 For any law of $X$ on $V^2$,
@@ -267,8 +282,9 @@ In fact, conditional on any strategy, at most $2^m\omega_r$ points
 remain possible. Conversely take a uniform point in an optimal winning
 subset of $H$ and translate it by an independent uniform member of $H$.
 The result is uniform on $H$. Given the translation its entropy is
-$\log(2^m\omega_r)$, and the translated strategy wins. The last
-inequality follows from $r\ge2m-3n$.
+$\log(2^m\omega_r)$. The translated strategy wins and is a function
+of the translation, so data processing gives the reverse bound.
+The last inequality follows from $r\ge2m-3n$.
 
 We give the exact input from the entropic form of Marton's conjecture
 \cite{ggmt}. By Liao \cite[Lemma 7]{liao}, if a continuous
@@ -282,9 +298,29 @@ for independent $X,Y$ and arbitrary conditioning $Z$, then
 \[
                \min_H 2\tau(U_H)\le 2\tau(X)+8\Delta(X).
 \]
-Here $\tau(X\mid Z)$ averages the functional of the conditional laws.
-We used identical penalties and identical input laws in that lemma.
+Here $\tau(X\mid Z)$ averages over conditional laws.
 
+We detail two corrections to \cite[Lemmas 7--8]{liao}. In Liao's
+endgame take $0<\eta<1/8$ and write $d=d[X;Y]$,
+$\tau_0=\tau(X)+\tau(Y)$ for equal penalties and $D=2\eta d-I_1\ge0$.
+At a minimizer, (9) and (10) follow by comparison with each sum
+and averaging the corresponding fibre comparisons.
+After (18) the coefficient of $D$ is $-(3-\eta)$, and (11) gives
+$I_2-2\eta d\le\eta D/(1-\eta)$. Thus
+\begin{align*}
+ 3I_1+6I_2+\eta(3\tau_0+6d+I_2-I_1)
+ &=24\eta d+3\eta\tau_0-(3-\eta)D+(6+\eta)(I_2-2\eta d)\\
+ &\le24\eta d+3\eta\tau_0-\frac{3-10\eta}{1-\eta}D
+ <3(d+\eta\tau_0)
+\end{align*}
+for $d>0$. Song and Yue \cite[(7)]{sy} give the same coefficient
+after division by three. A minimizer of the continuous
+objective $d+\eta\tau_0$ therefore has distance zero.
+Both laws are uniform on translates of one subspace. Comparing with $(X,X)$ yields
+$\min_H2\tau(U_H)\le2\tau(X)+\Delta(X)/\eta$. The minimum is
+independent of $\eta$, so let $\eta\uparrow1/8$ to obtain Lemma 7.
+
+\newpage
 Take $2\tau=(\I-tH)/(1-t)$, where $H$ in this expression means entropy.
 Translation invariance follows by translating the strategies. The
 minimum defining $\I$ is over a fixed compact product of simplices,
@@ -300,7 +336,7 @@ is at most
 \]
 Subtracting $t\Delta_Y$ from the increase bound and dividing by
 $1-t$ gives the first condition.
-\newpage
+
 For conditioning, write $\I(X\mid Z)$ for the average over conditional
 laws, just as for $\tau$. We claim
 \[
@@ -314,20 +350,6 @@ $tI(X;Z)/(1-t)\le I(X;Z)$. By \eqref{flat} the minimum of
 $2\tau(U_H)$ is at least $-tL/(1-t)$. Liao's inequality now gives
 \eqref{cost}. Finally $\Delta(X)\ge0$ by conditioning on $X'$.
 \end{proof}
-
-\topic{A stronger external input}
-If one uses Song and Yue \cite[Lemma 4.161]{sy}, the same conclusion
-holds with $C=3.89509782$. Here are the parameters needed for that
-separate implication. The functional $\alpha=\I-H/2$ satisfies their
-two-sided condition (Definition 3.6) by the preceding two inequalities
-for $\I$. In Definition 4.15 take the observation to be the identity
-followed by uniform translation with probability $t$, and a constant
-map otherwise. Its law is invariant under precomposition by translations
-and the mean image entropy is $tH$. With $t_0=0$ their penalty is
-$(\alpha+H/2-tH)/2=(\I-tH)/2$. Apply (32) to the one-member ensemble
-consisting of the law of $X$, using (21) and \eqref{flat}. This
-refinement depends on their preprint. The proof above is independent
-of it.
 
 \section{Additive quadruples}
 
@@ -369,7 +391,8 @@ law of $S$, averaging gives
  2\delta-3i=H(S)-H(A\mid S)\ge H(A+D\mid S)-H(A\mid S)
              \ge a(h+i-\delta-L_p).
 \]
-Consequently $\delta\ge\gamma(h-L_p)_+$. The function
+Thus $(2+a)\delta\ge a(h-L_p)+(3+a)i$, giving
+$\delta\ge\gamma(h-L_p)_+$. The function
 $3h-\gamma(h-L_p)_+$ is increasing, so $h\le\log M$ proves the claim.
 \end{proof}
 
@@ -450,6 +473,21 @@ $2^{3n/2+100}$ the quadruple bound saves more than a factor of ten
 over $M^3$.
 
 \newpage
+\topic{Conditional refinement of Theorem~\ref{growth}}
+Assuming Song and Yue \cite[Lemma 4.161]{sy}, \eqref{cost} holds with
+$C=3.89509782$. The functional $\alpha=\I-H/2$ satisfies their
+Definition 3.6 by the sum and conditioning bounds for $\I$.
+In Definition 4.15 use a uniform random translation with probability
+$t$ and a constant map otherwise. Its law is invariant under
+precomposition by translations and the mean image entropy is $tH$.
+With $t_0=0$ their penalty is $(\alpha+H/2-tH)/2=(\I-tH)/2$.
+For the singleton ensemble of the law of $X$, their (21) and (32) give
+\[
+ \min_H 2\tau(U_H)\le 2\tau(X)+3.89509782\,\Delta(X).
+\]
+Now apply \eqref{flat}. The preceding results and numerical example
+are independent of this refinement.
+
 \section*{Verification}
 
 For $n=2$ we optimized directly on all 307 affine sources for all five
