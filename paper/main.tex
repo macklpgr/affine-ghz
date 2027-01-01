@@ -1,0 +1,495 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,top=26mm,bottom=25mm,headheight=15pt,headsep=6mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[sc]{mathpazo}
+\usepackage{amsmath,amssymb,amsthm,fancyhdr,xcolor}
+\usepackage[unicode=true,colorlinks=true,bookmarksopen=true]{hyperref}
+\definecolor{coal}{HTML}{242424}\definecolor{slate}{HTML}{494949}
+\hypersetup{pdftitle={Classical GHZ on affine question sources},pdfauthor={Mack Grenfell},pdfsubject={Parallel repetition and additive energy. Developed and written with OpenAI Codex under the direction of Mack Grenfell},linkcolor=coal,citecolor=coal,urlcolor=coal}
+\pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyhead[L]{\color{slate}\small\itshape Classical GHZ on affine question sources}
+\fancyhead[R]{\color{slate}\small\thepage}
+\fancypagestyle{first}{\fancyhf{}\fancyfoot[C]{\small\thepage}}
+\newtheoremstyle{article}{8pt}{8pt}{\itshape}{}{\color{coal}\bfseries}{.}{.5em}{}
+\theoremstyle{article}
+\newtheorem{theorem}{Theorem}
+
+\newcommand{\nn}[1]{\lVert#1\rVert}
+
+\newcommand{\topic}[1]{\par\medskip\noindent\textbf{#1.}\enspace}
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{1em}
+\linespread{1.02}
+\widowpenalty=10000 \clubpenalty=10000
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\usepackage{booktabs}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-2.2ex plus -.4ex minus -.2ex}{1.1ex plus .2ex}{\normalfont\large\bfseries\color{coal}}}
+\makeatother
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\val}{\operatorname{val}}
+
+\newcommand{\I}{\mathcal I}
+
+\raggedbottom
+\begin{document}
+\thispagestyle{first}
+\begingroup\setlength{\parindent}{0pt}
+{\fontsize{23}{27}\selectfont\bfseries Classical GHZ on affine question sources\par}
+\vspace{9pt}
+{\color{slate}Mack Grenfell\hfill 31 December 2026\par}
+\vspace{13pt}
+\small\textbf{Abstract.}
+Suppose the questions in a repeated GHZ game satisfy a system of binary
+linear equations. We compute the classical probability of winning every
+round for uniform questions subject to the equations. Count the independent directions that can be added to either input
+separately while preserving the equations. The optimum equals the ordinary
+value for that many rounds. Each equation can reduce
+this dimension by at most two, and this bound is sharp. We also show that above
+$3n/2$ bits of entropy, adding two independent samples from any law on
+winning pairs increases entropy by a fixed fraction of the excess.
+This gives a bound on additive quadruples with the same threshold.\par
+\endgroup
+
+\section{How many rounds remain?}
+
+Put $V=\F^n$. Three players receive $x,y,x+y$ respectively. Each returns
+a vector in $V$ using only the local question. Write
+\[
+ e(x,y)=f(x)+g(y)+h(x+y)+(x\lor y)
+\]
+for the error, with bitwise OR. The players win every round precisely
+when $e=0$. For a law $\mu$ on $V^2$ let $\val(\mu)$ be the largest
+probability of this event. Fixing all random coins reduces the
+optimization to deterministic tables. Write $\omega_n$ for the value
+on uniform independent inputs and put $\omega_0=1$.
+
+\begin{theorem}\label{main}
+Let $H\le V^2$ have dimension $m$, let $u\in V^2$, and put
+\[
+ K=\{v\in V:(v,0),(0,v)\in H\},\qquad r=\dim K .
+\]
+For the uniform law on $u+H$,
+\[
+ \val(U_{u+H})=\omega_r,\qquad
+ \max_{\dim H=m}\val(U_{u+H})=\omega_{\max(0,\,2m-3n)}.
+\]
+Thus the largest dimension of an affine source admitting perfect play
+is $\lfloor 3n/2\rfloor$.
+\end{theorem}
+
+For example, the single constraint $x_2=y_1$ on two rounds permits
+perfect play. Write $x=(a,c)$ and $y=(c,b)$. The first player can
+return $(a\lor c,0)$ and the second $(0,c\lor b)$. The third returns
+zero. By contrast, the constraint $x_1=y_1$ leaves one ordinary round.
+Both sources have eight equally likely pairs.
+
+Holmgren and Raz \cite[Proposition 5.2]{hr} embed a single round in
+many coordinates after conditioning on a translate of a power subspace.
+The four pairs obtained by adding one nonzero common direction to either input
+form the bow tie of Girish et al.\ \cite[Definition 10]{gir}.
+Here the whole space of such directions determines the simultaneous
+value, even for equations coupling the two inputs.
+
+A second question concerns the set of pairs won by one fixed strategy.
+How close can it be to a subspace? Theorem~\ref{main} gives a sharp
+cutoff for containing a whole affine space. Theorems~\ref{growth}
+and~\ref{energy} show what survives above that cutoff for arbitrary
+sets of wins, measured by entropy growth and additive energy.
+
+\newpage
+\section{Separating the questions}
+
+We prove a version allowing the referee to check only a linear image
+$Te=0$, for a binary linear map $T:V\to W$. Denote the corresponding
+value by $\val_T$. The players still see their entire questions.
+
+\begin{proposition}\label{rank}
+On $u+H$ let $\mu$ be uniform conditional on each coset of $K^2$ of
+positive mass. The coset probabilities are arbitrary. Then
+\[
+                       \val_T(\mu)=\omega_{\dim T(K)} .
+\]
+\end{proposition}
+
+\begin{proof}
+First change $h(z)$ by $z$ to replace OR by coordinatewise product
+$x\odot y$. Translating the inputs by $a,b$ adds only
+$x\odot b+a\odot y+a\odot b$, a sum of local terms. We may take $u=0$.
+
+We recall the common change of basis from \cite[Section 2]{four}.
+For $D\in\mathrm{GL}(V)$ one has
+\[
+ (Dx)\odot(Dy)+D(x\odot y)=q(x+y)+q(x)+q(y),\qquad
+ q_i(x)=\sum_{j<k}D_{ij}D_{ik}x_jx_k.
+\]
+Indeed the diagonal terms cancel. Applying $D$ to each reply and adding
+$q$ of its original question therefore transforms the error to $De$.
+This is reversible, with the test changed to $TD^{-1}$.
+
+Use a basis of $K$ starting with a complement of $K\cap\ker T$ in $K$,
+followed by a basis of the intersection. Extend to $V$ and use the
+preceding transformation to make these the coordinate axes. We keep
+the names $H,K,T$ in the new coordinates. If $L$ spans the last $n-r$
+axes, then
+\[
+                H=K^2\oplus H_0,\qquad H_0=H\cap L^2,
+\]
+since both $K$ components can be subtracted independently.
+
+We claim that the $L$ coordinates can be solved perfectly. On $H_0$
+the kernels of the three observations consist respectively of vectors
+$(0,a),(b,0),(c,c)$ belonging to $H_0$. Their sum is direct. A relation
+forces $a=b=c\in K\cap L=0$. Take bases of the three kernels and
+complete their union to a basis of $H_0$. Each player knows every
+coefficient outside its own kernel block, since its observation
+determines the coset modulo that kernel. Any two coefficients are
+therefore known together to at least one player. Each product coordinate
+is quadratic in these coefficients. Assign each monomial to one player
+who knows it and add the assigned terms locally.
+
+Put $s=\dim T(K)$. Use an optimal ordinary strategy on the first $s$
+coordinates, ignore the next $r-s$, and use the perfect solution on $L$.
+This wins with probability $\omega_s$ since $T$ kills the ignored
+coordinates. Conversely freeze the $L$ pair and the ignored pairs.
+The first $s$ input pairs remain uniform. Choose a linear map
+$R:W\to\F^s$ sending the images of the first $s$ basis vectors to
+the corresponding unit vectors. Applying $RT$ to the replies turns
+a passing test into a win in these $s$ rounds, after absorbing the
+fixed contribution of the frozen target into one reply. Averaging
+proves the upper bound.
+\end{proof}
+
+\newpage
+\section{The dimension bound and its equality case}
+
+Write $c=2n-m$. Take $c$ independent defining equations for $H$,
+in matrix form $Ax+By=0$, and set
+\[
+             Dv=(Av,Bv)\in\F^c\oplus\F^c .
+\]
+Then $K=\ker D$. In particular $r\ge(n-2c)_+$, where $z_+=\max(z,0)$.
+The values $\omega_j$ are nonincreasing by freezing extra rounds
+and projecting answers. Also $\omega_1=3/4$, since the four equations
+for a single round sum to a contradiction and zero replies win three
+pairs in the product convention.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Apply Proposition~\ref{rank} with $T$ the identity. For $2c\le n$,
+make $D$ onto by taking $c$ disjoint copies of the two-round example
+on page one and leaving $n-2c$ free rounds. For smaller dimensions
+take subspaces of a perfect source of dimension $\lfloor3n/2\rfloor$.
+Such a source uses $\lfloor n/2\rfloor$ copies of the example and,
+for odd $n$, one last coordinate with $y_n=0$. Perfect play restricts
+to every subset. This attains the bound in every dimension.
+\end{proof}
+
+When $2c\le n$, equality $r=n-2c$ holds exactly when $D$ is onto.
+In this case choose preimages of the two standard coordinate blocks
+of its range and append a basis of $K$. In these coordinates the
+first block of $x$ equals the second block of $y$. Thus every source
+of minimum $r$ has the paired form up to translation and
+a common basis change. In particular, for even $n$ this classifies
+all perfect sources of dimension $3n/2$. This classification concerns the minimum dimension of $K$.
+It requires no assumption of strict decrease of the ordinary values.
+
+\begin{corollary}\label{proj}
+For a fixed test of rank $k$, the maximum over uniform affine sources
+of codimension $c$ is $\omega_{(k-2c)_+}$.
+\end{corollary}
+\begin{proof}
+The codimension of $T(K)$ in $T(V)$ is at most $2c$. Choose coordinates
+so the first $k$ axes span a complement to $\ker T$. For $2c\le k$
+use the paired construction there and leave all other coordinates
+free. Otherwise impose $\lceil k/2\rceil$ equations on those axes,
+pairing successive coordinates and fixing the last unpaired $y$ bit
+if needed. Then $K\subseteq\ker T$. Further independent constraints
+can only shrink $K$.
+\end{proof}
+
+\topic{What the ordinary game supplies}
+From here on fix $0<\lambda\le1/4$ with
+$\omega_j\le 2^{-\lambda j}$ for every $j$. Such a constant exists
+by Braverman, Khot and Minzer \cite[Theorem 1.1]{bkm}.
+Theorem~1 of \cite{rate} gives the optional choice $99564/551569$.
+The latter estimate and the lattice strategies of \cite{lat} concern
+the unrestricted rate. Our results use an upper bound in one direction
+only. They give no improvement to that rate.
+
+\topic{Distance from a subspace}
+Write $L=3n/2$, $t=2\lambda$ and take logarithms to base two.
+Let $X$ be supported on pairs won by one strategy and let $U_H$
+be independent. Put $q=H(X\bmod H)$ and $s=m-H(X\mid X\bmod H)$,
+using $H(\cdot)$ for Shannon entropy. Each coset contains at most
+$2^m\omega_r$ wins, so $s\ge t(m-L)$. Since $H(X)=m+q-s$,
+\[
+ 2H(X+U_H)-H(X)-m=s+q\ \ge\ \frac{t}{1-t}(H(X)-L)_+ .
+\]
+Indeed $t(H(X)-L)\le(1-t)s+tq$ and $t\le1/2$. The left side is
+twice the entropic Ruzsa distance to $U_H$. We next use the freedom
+to choose a penalty in Liao's argument to bound entropy growth directly.
+
+\newpage
+\section{Entropy on winning questions}
+
+For a random question pair $X$ let $X'$ be an independent copy and put
+$\Delta(X)=H(X+X')-H(X)$. Consider the following information quantity
+\[
+ \I(X)=\min I(X;S),
+\]
+where $S$ is a random deterministic strategy jointly distributed with
+$X$ and required to win on $X$ almost surely. This is hypergraph entropy
+in the sense of \cite[Section 1]{nw}, taking the minimal sets that cannot
+be won together as edges. Indeed each strategy specifies an independent
+set and each independent set admits a fixed winning strategy. Extending
+to maximal sets or selecting representative strategies can only decrease
+mutual information by data processing. The
+dependence on $X$ is a measure of the information needed to select a
+strategy. It is not allowed in the original game.
+
+\begin{theorem}\label{growth}
+For any law of $X$ on $V^2$,
+\begin{equation}\label{cost}
+      \I(X)+C\Delta(X)\ \ge\ t\big(H(X)-L\big),
+      \qquad C=8(1-t).
+\end{equation}
+In particular, if one strategy wins throughout the support, then
+$\Delta(X)\ge (t/C)(H(X)-L)_+$.
+\end{theorem}
+
+\begin{proof}
+For any subspace $H$ as in Theorem~\ref{main} we have
+\begin{equation}\label{flat}
+                 \I(U_H)=-\log\omega_r\ge t(m-L).
+\end{equation}
+In fact, conditional on any strategy, at most $2^m\omega_r$ points
+remain possible. Conversely take a uniform point in an optimal winning
+subset of $H$ and translate it by an independent uniform member of $H$.
+The result is uniform on $H$. Given the translation its entropy is
+$\log(2^m\omega_r)$, and the translated strategy wins. The last
+inequality follows from $r\ge2m-3n$.
+
+We give the exact input from the entropic form of Marton's conjecture
+\cite{ggmt}. By Liao \cite[Lemma 7]{liao}, if a continuous
+translation-invariant functional $\tau$ of laws on a binary vector space
+satisfies
+\begin{align*}
+ 2\tau(X+Y)&\le2\tau(X)+H(X+Y)-H(X),\\
+ 2\tau(X\mid Z)&\le2\tau(X)+I(X;Z)
+\end{align*}
+for independent $X,Y$ and arbitrary conditioning $Z$, then
+\[
+               \min_H 2\tau(U_H)\le 2\tau(X)+8\Delta(X).
+\]
+Here $\tau(X\mid Z)$ averages the functional of the conditional laws.
+We used identical penalties and identical input laws in that lemma.
+
+Take $2\tau=(\I-tH)/(1-t)$, where $H$ in this expression means entropy.
+Translation invariance follows by translating the strategies. The
+minimum defining $\I$ is over a fixed compact product of simplices,
+one distribution on winning strategies for each possible question
+pair. Continuity follows by uniform continuity of mutual information
+on this compact domain times the simplex of input laws.
+
+Take an optimal pair $(X,S)$ and draw $Y$ independently of the pair. Translate $S$ by $Y$. Its information about $X+Y$
+is at most
+\[
+ I(X+Y;S,Y)=H(X+Y)-H(X\mid S)=\Delta_Y+\I(X),
+ \quad \Delta_Y=H(X+Y)-H(X).
+\]
+Subtracting $t\Delta_Y$ from the increase bound and dividing by
+$1-t$ gives the first condition.
+\newpage
+For conditioning, write $\I(X\mid Z)$ for the average over conditional
+laws, just as for $\tau$. We claim
+\[
+              0\le \I(X)-\I(X\mid Z)\le I(X;Z).
+\]
+For the left inequality use the optimizing channel from $X$ to $S$
+independently of $Z$ given $X$, so $I(X;S\mid Z)\le I(X;S)$.
+For the right inequality use the conditional optimizers and bound
+$I(X;S)$ by $I(X;S,Z)$. Thus the increase of $2\tau$ under conditioning is at most
+$tI(X;Z)/(1-t)\le I(X;Z)$. By \eqref{flat} the minimum of
+$2\tau(U_H)$ is at least $-tL/(1-t)$. Liao's inequality now gives
+\eqref{cost}. Finally $\Delta(X)\ge0$ by conditioning on $X'$.
+\end{proof}
+
+\topic{A stronger external input}
+If one uses Song and Yue \cite[Lemma 4.161]{sy}, the same conclusion
+holds with $C=3.89509782$. Here are the parameters needed for that
+separate implication. The functional $\alpha=\I-H/2$ satisfies their
+two-sided condition (Definition 3.6) by the preceding two inequalities
+for $\I$. In Definition 4.15 take the observation to be the identity
+followed by uniform translation with probability $t$, and a constant
+map otherwise. Its law is invariant under precomposition by translations
+and the mean image entropy is $tH$. With $t_0=0$ their penalty is
+$(\alpha+H/2-tH)/2=(\I-tH)/2$. Apply (32) to the one-member ensemble
+consisting of the law of $X$, using (21) and \eqref{flat}. This
+refinement depends on their preprint. The proof above is independent
+of it.
+
+\section{Additive quadruples}
+
+Let $P\subseteq V^2$ be nonempty. Suppose one fixed distribution on deterministic strategies
+wins with probability at least $p>0$ at each point of $P$. Put
+\[
+        L_p=L+t^{-1}\log(1/p),\qquad a=t/C,\qquad
+        \gamma=\frac{a}{2+a}.
+\]
+For every $X$ supported on $P$, condition this strategy distribution
+on winning at the given $X$. The relative entropy from the original
+distribution at each point is at most $\log(1/p)$. Its average equals
+$I(X;S)$ plus the relative entropy of the resulting strategy marginal
+from the original distribution, by the chain rule. Thus
+\begin{equation}\label{expand}
+                   \Delta(X)\ge a(H(X)-L_p)_+ .
+\end{equation}
+
+\begin{theorem}\label{energy}
+Let $M=|P|$ and let $E(P)$ count ordered quadruples in $P$ with sum
+zero. Then
+\[
+                   E(P)\le M^3\,2^{-\gamma(\log M-L_p)_+}.
+\]
+\end{theorem}
+
+\begin{proof}
+Take a uniform such quadruple $(A,B,D,F)$ and put $S=A+B=D+F$.
+By symmetry write $h=H(A)$, $i=I(A;B)$ and
+$H(A,B,D,F)=3h-\delta$. Here $\delta\ge0$ since three entries
+determine the fourth. Given $S$, the two pairs are independent and
+identically distributed. Thus
+\[
+ H(S)+H(A\mid S)=2h-i,\qquad H(S)+2H(A\mid S)=3h-\delta.
+\]
+Apply \eqref{expand} to $A,D$ in each fibre. Since $A+D$ has the
+law of $S$, averaging gives
+\[
+ 2\delta-3i=H(S)-H(A\mid S)\ge H(A+D\mid S)-H(A\mid S)
+             \ge a(h+i-\delta-L_p).
+\]
+Consequently $\delta\ge\gamma(h-L_p)_+$. The function
+$3h-\gamma(h-L_p)_+$ is increasing, so $h\le\log M$ proves the claim.
+\end{proof}
+
+\noindent
+For $p=1$ the perfect subspaces in Theorem~\ref{main} have
+$\Delta(U_H)=0$ and $E(H)=|H|^3$. Hence $3n/2$ is sharp as a linear
+threshold, with equality for even $n$. No optimality of the coefficients
+is asserted. The count is in the binary space of question pairs.
+The cubic test in \cite{cubic} counts triples of equal differences
+in one player's quaternary table, a different statistic.
+
+\newpage
+\section{Weights and higher dimensions}
+
+\topic{A weighted version}
+For a nonnegative function $w$ on $P$, with counting measure norms,
+\[
+ Z=\sum_{\substack{x_1,\ldots,x_4\in P\\ x_1+x_2+x_3+x_4=0}}
+     \prod_{j=1}^4 w(x_j)
+ \ \le\ 2^{\gamma L_p}\,\nn{w}_{4/(3-\gamma)}^4 .
+\]
+Indeed, if $Z>0$, give each quadruple probability proportional to its
+weight. The exchangeability and conditional independence in the proof
+of Theorem~\ref{energy} still hold, as the weights factor between the
+two pairs for fixed sum. That proof bounds the joint entropy by
+$(3-\gamma)H(A)+\gamma L_p$. Adding $4\mathbb E\log w(A)$ gives
+an upper bound for $\log Z$. The claim follows by nonnegativity of
+relative entropy from the law of $A$ to the law proportional to
+$w^{4/(3-\gamma)}$.
+
+\topic{Cubes of lifted winning pairs}
+
+Now take $p=1$ and let $P$ be any nonempty subset of the wins
+of a fixed strategy.
+Lift each $(x,y)\in P$ to $(x+2f(x),y+2g(y))$ in
+$(\mathbb Z/4\mathbb Z)^{2n}$ using digit representatives. These are the negatives of the
+corresponding lifts in \cite[Section 2.3]{bkm}. Only injectivity
+of reduction modulo two on this set of lifts will matter.
+
+\begin{corollary}
+For $d\ge2$ put $k=\lceil\log(d+1)\rceil$. The number of ordered
+tuples $(b,v_1,\ldots,v_d)$ for which every
+$w(B)=b+\sum_{j\in B}v_j$, $B\subseteq[d]$, is a lift in this set
+is at most
+\[
+                 M^{k+1}\,2^{-\gamma(\log M-L)_+}.
+\]
+Repeated vertices are allowed.
+\end{corollary}
+\begin{proof}
+Label the $d$ axes by the binary words for $1,\ldots,d$ of length $k$.
+Let $B_i$ be the axes with bit $i$ set. The values at the empty set
+and at these $k$ sets determine the tuple. Indeed given $b,w(B),w(D)$
+we know the parity of $w(B\triangle D)$ by addition, hence the value
+itself. Then
+\[
+         2w(B\cap D)=w(B)+w(D)-w(B\triangle D)+b
+\]
+determines $w(B\cap D)$ since doubling determines parity. Symmetric
+difference and intersection give union and relative complement.
+The $B_i$ cover the axes and separate them, so all singletons follow.
+
+The parities at $\varnothing,B_1,B_2,B_1\triangle B_2$ sum to zero.
+Thus there are at most $E(P)$ choices for the first three values and
+$M^{k-2}$ for the remaining determining values. Apply
+Theorem~\ref{energy} with $p=1$.
+\end{proof}
+
+\topic{Numerical scale}
+With $\lambda=99564/551569$ and Liao's lemma we get
+\[
+         a=\frac{24891}{352441},\qquad
+         \gamma=\frac{24891}{729773}.
+\]
+Thus at $p=1$ each additional 100 bits of entropy above $3n/2$
+give more than seven bits of entropy growth. For a set of size
+$2^{3n/2+100}$ the quadruple bound saves more than a factor of ten
+over $M^3$.
+
+\newpage
+\section*{Verification}
+
+For $n=2$ we optimized directly on all 307 affine sources for all five
+answer kernels. We repeated each calculation with integer weights
+constant on $K^2$ cosets. Adding a common linear map to all replies
+and constants summing to zero allows us to fix the first table on
+an affine basis and the second at zero. We enumerated the remaining
+entries of both tables modulo the answer kernel and chose a most
+frequent required third reply by weight at each question. For $n=3$ we checked consistency of the perfect-play
+equations for all 26,387 affine sources and all 16 kernels by binary
+elimination. Each equation has a one in the column of each of the
+three observed questions, in separate player blocks. When elimination
+leaves a zero row, the remaining OR vector must belong to the answer
+kernel. For three rounds we did not optimize imperfect play. The program
+\texttt{check/finite.py} uses exact arithmetic. None of these checks
+enters the proofs.
+
+\begin{thebibliography}{10}\small\raggedright
+\bibitem{bkm} M. Braverman, S. Khot and D. Minzer.
+\href{https://arxiv.org/abs/2211.13741v1}{Parallel repetition for the GHZ game: exponential decay}. arXiv:2211.13741v1, 2022.
+\bibitem{gir} U. Girish, J. Holmgren, K. Mittal, R. Raz and W. Zhan.
+\href{https://arxiv.org/abs/2107.06156v1}{Parallel repetition for the GHZ game: a simpler proof}. arXiv:2107.06156v1, 2021.
+\bibitem{ggmt} W. T. Gowers, B. Green, F. Manners and T. Tao.
+\href{https://arxiv.org/abs/2311.05762v2}{On a conjecture of Marton}. arXiv:2311.05762v2, 2023.
+\bibitem{four} M. Grenfell.
+\href{https://hexagonmath.org/2612.10441v1}{Exact values for three and four parallel GHZ games}. Hexagon 2612.10441v1, 2026.
+\bibitem{cubic} M. Grenfell.
+\href{https://hexagonmath.org/2612.11464v1}{A cubic energy test for classical GHZ repetition}. Hexagon 2612.11464v1, 2026.
+\bibitem{rate} M. Grenfell.
+\href{https://github.com/macklpgr/ghz-repetition/releases/tag/v1.0.0}{Crossing at maximum entropy in classical GHZ repetition}. Version 1.0.0, 2026.
+\bibitem{lat} M. Grenfell.
+\href{https://github.com/macklpgr/ghz-lattices/releases/tag/v1.0.0}{Random lattice representatives for repeated GHZ}. Version 1.0.0, 2026.
+\bibitem{hr} J. Holmgren and R. Raz.
+\href{https://arxiv.org/abs/2008.05059v1}{A parallel repetition theorem for the GHZ game}. arXiv:2008.05059v1, 2020.
+\bibitem{liao} J.-J. Liao.
+\href{https://arxiv.org/abs/2404.09639v1}{Improved exponent for Marton's conjecture in $\mathbb F_2^n$}. arXiv:2404.09639v1, 2024.
+\bibitem{nw} I. Newman and A. Wigderson.
+\href{https://www.math.ias.edu/~avi/PUBLICATIONS/MYPAPERS/HNW96/entropy.pdf}{Lower bounds on formula size of Boolean functions using hypergraph-entropy}. Manuscript dated 30 April 2002.
+\bibitem{sy} Z. Song and S. Yue.
+\href{https://hexagonmath.org/2612.08763v1}{An improvement to the upper bound and lower bound for Marton's covering conjecture}. Hexagon 2612.08763v1, 2026.
+\end{thebibliography}
+\noindent{\footnotesize This paper was developed and written with OpenAI Codex under Mack Grenfell's direction. Codex also wrote and ran the finite checks. There has been no human mathematical review or peer review.}
+\end{document}

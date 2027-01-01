@@ -1,0 +1,2 @@
+n = 2 {'flats': 307, 'systems': 1535, 'perfect': 1441, 'optimizations': 3070}
+n = 3 {'flats': 26387, 'systems': 422192, 'perfect': 399945}
