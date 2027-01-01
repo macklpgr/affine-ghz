@@ -22,7 +22,13 @@ Rebuild from the repository root with `cd paper && tectonic main.tex`.
 
 ## Additional Lean checks
 
-Lean proves all of Theorem 1 from the binary game, the projected-test formula and the sharp fixed-test bound with its equality case. The later entropy arguments remain written proofs. [Statements and replay](lean/supplement/README.md) · [Axiom report](lean/supplement/audit.txt)
+Lean proves all of Theorem 1 from the binary game, the projected-test formula and the sharp fixed-test bound with its equality case. The extension below treats the later entropy arguments under explicit hypotheses. [Statements and replay](lean/supplement/README.md) · [Axiom report](lean/supplement/audit.txt)
+
+## Further Lean results
+
+Lean proves cubic-energy rigidity without external entropy inputs. Theorems 4 and 5, the weighted energy inequality and Corollary 6 follow assuming ordinary GHZ decay and Liao’s entropy inequality. The decay proof in the separate GHZ project has no formal link here. Liao’s inequality and the exact flat-information identity remain outside Lean.
+
+[Proof guide and replay](lean/extension/README.md) · [Axiom report](lean/extension/audit.txt)
 
 ## Provenance
 

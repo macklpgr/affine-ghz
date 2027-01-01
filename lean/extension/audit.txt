@@ -1,0 +1,45 @@
+Lean (version 4.37.1, arm64-apple-darwin24.6.0, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Checking supplement/AffineGHZ.lean
+'AffineGHZ.affine_ghz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AffineGHZ.rank_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AffineGHZ.max_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AffineGHZ.paired_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AffineGHZ.mixture_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AffineGHZ.omega_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AffineGHZ.perfect_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking extension/GhzEntropy.lean
+Checking extension/GhzPenalty.lean
+Checking extension/GhzGrowth.lean
+Checking extension/GhzBound.lean
+'AffineGHZ.winning_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AffineGHZ.expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking extension/GhzFibres.lean
+Checking extension/GhzWeights.lean
+Checking extension/GhzEnergy.lean
+Checking extension/GhzQuadruples.lean
+'AffineGHZ.quadruple_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AffineGHZ.additive_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AffineGHZ.weighted_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking extension/GhzVertices.lean
+Checking extension/GhzCubes.lean
+'AffineGHZ.cube_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AffineGHZ.lifted_cubes' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking extension/GhzDistance.lean
+'AffineGHZ.distance_from_flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AffineGHZ.uniform_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking extension/GhzInformation.lean
+'AffineGHZ.information_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AffineGHZ.information_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking extension/GhzRigidity.lean
+'AffineGHZ.cubic_iff_affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AffineGHZ.cubic_wins_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AffineGHZ.max_cubic_wins' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking extension/GhzResults.lean
+'AffineGHZ.theorem_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AffineGHZ.numerical_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AffineGHZ.additive_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AffineGHZ.weighted_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AffineGHZ.lifted_cubes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AffineGHZ.distance_from_flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AffineGHZ.cubic_wins_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AffineGHZ.max_cubic_wins' depends on axioms: [propext, Classical.choice, Quot.sound]
